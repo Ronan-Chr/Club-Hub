@@ -181,6 +181,19 @@ footer {
   vertical-align: middle;
 }
 
+/* CH7: one announcement on a club page */
+.announcement {
+  background-color: #222;
+  border-left: 3px solid #9f8307;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  max-width: 700px;
+}
+
+.announcement p {
+  margin: 0 0 6px;
+}
+
 /* Stack the cards in one column on phones */
 @media (max-width: 600px) {
   .club_grid {
