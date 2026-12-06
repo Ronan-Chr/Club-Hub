@@ -24,4 +24,8 @@ router.post('/clubs/:id/join', requireAuth, wrap(clubController.join));
 router.post('/clubs/:id/leave', requireAuth, wrap(clubController.leave));
 router.get('/me/clubs', requireAuth, wrap(clubController.myClubs));
 
+// CH7: announcements
+router.get('/clubs/:id/announcements', wrap(clubController.listAnnouncements));
+router.post('/clubs/:id/announcements', requireAuth, wrap(clubController.postAnnouncement));
+
 module.exports = router;
