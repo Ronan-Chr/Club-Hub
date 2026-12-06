@@ -24,3 +24,12 @@ CREATE TABLE IF NOT EXISTS memberships (
           CHECK (role IN ('owner', 'officer', 'member')),
   PRIMARY KEY (user_id, club_id) -- a user can only join a club once
 );
+
+-- ANNOUNCEMENTS (added for CH7): posts from a club's owner or officers
+CREATE TABLE IF NOT EXISTS announcements (
+  id         SERIAL PRIMARY KEY,
+  club_id    INTEGER NOT NULL REFERENCES clubs(id) ON DELETE CASCADE,
+  author_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  body       VARCHAR(1000) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
